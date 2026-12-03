@@ -4,129 +4,339 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLOOPAT | Your Figures. Their World.</title>
+<title>SLOOPAT — Your Figures. Their World.</title>
 
 <style>
+:root {
+  --bg: #10110f;
+  --panel: #191a17;
+  --panel2: #20211e;
+  --text: #eeeae2;
+  --muted: #99968d;
+  --bronze: #b69a70;
+  --line: #34342f;
+}
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  background: #101010;
-  color: #ffffff;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
   font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 25px 7%;
+  height: 78px;
+  padding: 0 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #292929;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(16,17,15,.96);
+  z-index: 10;
 }
 
 .logo {
   font-size: 25px;
-  font-weight: 800;
-  letter-spacing: 4px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
 }
 
 nav a {
-  color: #aaa;
+  color: var(--muted);
   text-decoration: none;
-  margin-left: 20px;
-  font-size: 13px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-.hero {
-  min-height: 75vh;
-  padding: 100px 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+nav a:hover {
+  color: var(--bronze);
 }
 
-.tag {
-  color: #a88b65;
-  letter-spacing: 4px;
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 65px 6%;
+}
+
+.eyebrow {
+  color: var(--bronze);
   font-size: 11px;
-  margin-bottom: 25px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 h1 {
-  font-size: clamp(48px, 10vw, 100px);
-  line-height: 1;
-  letter-spacing: -4px;
-}
-
-.hero p {
-  color: #aaa;
-  margin-top: 25px;
-  line-height: 1.8;
-  max-width: 400px;
-}
-
-.button {
-  display: inline-block;
-  margin-top: 35px;
-  padding: 16px 27px;
-  background: #a88b65;
-  color: #111;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: bold;
+  font-size: clamp(32px, 6vw, 55px);
+  font-weight: 500;
   letter-spacing: 2px;
-  width: fit-content;
+  margin: 15px 0;
 }
 
-.section {
-  padding: 75px 8%;
-  border-top: 1px solid #292929;
-}
-
-.section h2 {
-  font-size: 30px;
-  margin-bottom: 20px;
-}
-
-.section p {
-  color: #999;
+.intro {
+  color: var(--muted);
   line-height: 1.8;
-  max-width: 550px;
+  max-width: 500px;
+  font-size: 14px;
+}
+
+.section-title {
+  margin-top: 65px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title h2 {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.section-title span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
 }
 
 .product {
-  margin-top: 35px;
-  padding: 35px;
-  border: 1px solid #333;
-  background: #171717;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background .2s;
 }
 
-.product h3 {
-  font-size: 24px;
-  margin-bottom: 12px;
+.product:hover {
+  background: #171815;
+}
+
+.product-image {
+  width: 190px;
+  height: 145px;
+  flex-shrink: 0;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-placeholder {
+  color: #77746c;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-info h3 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.product-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.price {
+  color: var(--bronze);
+  font-size: 16px;
+  margin-top: 13px;
 }
 
 .status {
-  color: #a88b65;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 20px;
+  display: inline-block;
+  color: var(--bronze);
+  border: 1px solid #66553d;
+  padding: 6px 9px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 5px;
 }
 
-footer {
-  padding: 35px 8%;
-  border-top: 1px solid #292929;
-  color: #777;
+.arrow {
+  color: var(--bronze);
+  font-size: 24px;
+  padding: 10px;
+}
+
+#detail {
+  display: none;
+}
+
+.back {
+  background: none;
+  border: 0;
+  color: var(--bronze);
+  cursor: pointer;
+  letter-spacing: 1px;
+  font-size: 12px;
+  padding: 0;
+  margin-bottom: 35px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+}
+
+.detail-image {
+  min-height: 360px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.detail-info h1 {
+  font-size: 34px;
+}
+
+.detail-price {
+  color: var(--bronze);
+  font-size: 24px;
+  margin: 20px 0;
+}
+
+.detail-description {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.details-list {
+  border-top: 1px solid var(--line);
+  margin-top: 25px;
+}
+
+.details-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
   font-size: 12px;
 }
 
-@media(max-width: 600px) {
+.details-list span:first-child {
+  color: var(--muted);
+}
+
+.order-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 15px 25px;
+  background: var(--bronze);
+  color: #171510;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 35px 7%;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+@media(max-width:650px) {
+  header {
+    padding: 0 5%;
+    height: 70px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
   nav a {
-    margin-left: 10px;
-    font-size: 11px;
+    font-size: 9px;
+  }
+
+  main {
+    padding: 45px 5%;
+  }
+
+  .product {
+    gap: 14px;
+  }
+
+  .product-image {
+    width: 115px;
+    height: 115px;
+  }
+
+  .product-info h3 {
+    font-size: 15px;
+  }
+
+  .product-info p {
+    font-size: 10px;
+  }
+
+  .arrow {
+    display: none;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .detail-image {
+    min-height: 260px;
   }
 }
 </style>
@@ -135,49 +345,191 @@ footer {
 <body>
 
 <header>
-  <div class="logo">SLOOPAT.</div>
+  <div class="logo">SLOOPAT</div>
   <nav>
-    <a href="#about">ABOUT</a>
-    <a href="#collection">COLLECTION</a>
+    <a href="#" onclick="showHome()">Home</a>
+    <a href="#collection" onclick="showHome()">Collection</a>
+    <a href="#about" onclick="showHome()">About</a>
+    <a href="#contact" onclick="showHome()">Contact</a>
   </nav>
 </header>
 
-<section class="hero">
-  <div class="tag">1/12 SCALE ENVIRONMENTS</div>
+<main id="home">
+
+  <div class="eyebrow">Miniature environments / 1:12 scale</div>
   <h1>YOUR FIGURES.<br>THEIR WORLD.</h1>
-  <p>
-    Carefully designed environments that bring your
-    action figures to life. Give your collection
+  <p class="intro">
+    Carefully designed miniature environments that bring
+    your figures to life. Built for collectors, creators,
+    and storytellers.
+  </p>
+
+  <div class="section-title" id="collection">
+    <h2>THE COLLECTION</h2>
+    <span id="product-count"></span>
+  </div>
+
+  <div class="product-list" id="product-list"></div>
+
+  <div class="section-title" id="about">
+    <h2>ABOUT SLOOPAT</h2>
+  </div>
+  <p class="intro">
+    SLOOPAT creates miniature worlds for collectible figures.
+    Every environment is designed to give your figures
     somewhere worth standing.
   </p>
-  <a href="#collection" class="button">EXPLORE SLOOPAT</a>
-</section>
 
-<section class="section" id="about">
-  <h2>Beyond the Figure.</h2>
-  <p>
-    SLOOPAT creates miniature environments for
-    collectors who want more than just a display.
-    Every environment is designed to give your
-    figures a world of their own.
-  </p>
-</section>
-
-<section class="section" id="collection">
-  <h2>Our Collection</h2>
-  <p>Our first environment is in development.</p>
-
-  <div class="product">
-    <h3>ROOFTOP 01</h3>
-    <p>A miniature rooftop environment for your
-    1/12 scale action figures.</p>
-    <div class="status">IN DEVELOPMENT</div>
+  <div class="section-title" id="contact">
+    <h2>CONTACT</h2>
   </div>
+  <p class="intro">
+    Interested in a product? Contact us through our social
+    media to ask questions and place an order.
+  </p>
+
+</main>
+
+<section id="detail">
+  <main>
+    <button class="back" onclick="showHome()">← BACK TO COLLECTION</button>
+
+    <div class="detail-layout">
+      <div class="detail-image" id="detail-image"></div>
+
+      <div class="detail-info">
+        <div class="eyebrow" id="detail-category"></div>
+        <h1 id="detail-name"></h1>
+        <div class="detail-price" id="detail-price"></div>
+        <div class="status" id="detail-status"></div>
+
+        <p class="detail-description" id="detail-description"></p>
+
+        <div class="details-list">
+          <div>
+            <span>Release date</span>
+            <span id="detail-release"></span>
+          </div>
+          <div>
+            <span>Scale</span>
+            <span id="detail-scale"></span>
+          </div>
+          <div>
+            <span>Availability</span>
+            <span id="detail-availability"></span>
+          </div>
+        </div>
+
+        <a class="order-button" id="order-link" href="#contact">
+          ENQUIRE ABOUT THIS ITEM
+        </a>
+      </div>
+    </div>
+  </main>
 </section>
 
 <footer>
-  SLOOPAT. — Your Figures. Their World.
+  SLOOPAT © 2026 — YOUR FIGURES. THEIR WORLD.
 </footer>
+
+<script>
+
+// ==========================================
+// PRODUCT INFORMATION
+// EDIT THIS SECTION TO ADD OR CHANGE PRODUCTS
+// ==========================================
+
+const products = [
+
+  {
+    name: "ROOFTOP 01",
+    category: "MINIATURE ENVIRONMENT",
+    price: "Coming soon",
+    release: "To be announced",
+    status: "In development",
+    availability: "Coming soon",
+    scale: "1:12",
+    description: "A miniature rooftop environment designed for collectible figures. More product details will be announced soon.",
+    image: ""
+  },
+
+  // ADD NEW PRODUCTS BELOW THIS LINE
+  // Copy a product entry and change its information.
+
+];
+
+// ==========================================
+// WEBSITE FUNCTIONS
+// YOU DON'T NEED TO EDIT BELOW THIS LINE
+// ==========================================
+
+const list = document.getElementById("product-list");
+
+function productImage(url, className) {
+  if (url) {
+    return `<img src="${url}" alt="Product image">`;
+  }
+  return `<div class="image-placeholder">PRODUCT IMAGE</div>`;
+}
+
+function renderProducts() {
+  list.innerHTML = "";
+
+  document.getElementById("product-count").textContent =
+    products.length + " ITEMS";
+
+  products.forEach((product, index) => {
+    const item = document.createElement("div");
+    item.className = "product";
+
+    item.innerHTML = `
+      <div class="product-image">
+        ${productImage(product.image)}
+      </div>
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <p>${product.category}</p>
+        <div class="price">${product.price}</div>
+        <div class="status">${product.status}</div>
+      </div>
+      <div class="arrow">→</div>
+    `;
+
+    item.addEventListener("click", () => showProduct(index));
+    list.appendChild(item);
+  });
+}
+
+function showProduct(index) {
+  const p = products[index];
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("detail").style.display = "block";
+
+  document.getElementById("detail-category").textContent = p.category;
+  document.getElementById("detail-name").textContent = p.name;
+  document.getElementById("detail-price").textContent = p.price;
+  document.getElementById("detail-status").textContent = p.status;
+  document.getElementById("detail-description").textContent = p.description;
+  document.getElementById("detail-release").textContent = p.release;
+  document.getElementById("detail-scale").textContent = p.scale;
+  document.getElementById("detail-availability").textContent = p.availability;
+
+  document.getElementById("detail-image").innerHTML =
+    productImage(p.image);
+
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  document.getElementById("detail").style.display = "none";
+  document.getElementById("home").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+renderProducts();
+
+</script>
 
 </body>
 </html>
