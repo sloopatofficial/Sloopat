@@ -10,16 +10,14 @@
 :root {
   --bg: #10110f;
   --panel: #191a17;
-  --panel2: #20211e;
+  --panel2: #22231f;
   --text: #eeeae2;
   --muted: #99968d;
   --bronze: #b69a70;
   --line: #34342f;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -28,47 +26,63 @@ body {
   font-family: Arial, sans-serif;
 }
 
+button, a { font: inherit; }
+
 header {
-  height: 78px;
+  min-height: 76px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 18px;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
-  background: rgba(16,17,15,.96);
+  background: rgba(16,17,15,.97);
   z-index: 10;
 }
 
 .logo {
-  font-size: 25px;
+  font-size: 24px;
   letter-spacing: 5px;
   font-weight: bold;
-  color: var(--text);
 }
 
 nav {
   display: flex;
-  gap: 28px;
+  align-items: center;
+  gap: 25px;
 }
 
 nav a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
-nav a:hover {
+nav a:hover { color: var(--bronze); }
+
+.cart-open {
+  border: 1px solid var(--bronze);
   color: var(--bronze);
+  background: transparent;
+  padding: 11px 15px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.cart-open:hover {
+  background: var(--bronze);
+  color: var(--bg);
 }
 
 main {
   max-width: 1150px;
   margin: auto;
-  padding: 65px 6%;
+  padding: 60px 6%;
 }
 
 .eyebrow {
@@ -79,16 +93,16 @@ main {
 }
 
 h1 {
-  font-size: clamp(32px, 6vw, 55px);
+  font-size: clamp(34px, 6vw, 55px);
   font-weight: 500;
   letter-spacing: 2px;
-  margin: 15px 0;
+  margin: 17px 0;
 }
 
 .intro {
   color: var(--muted);
   line-height: 1.8;
-  max-width: 500px;
+  max-width: 510px;
   font-size: 14px;
 }
 
@@ -110,30 +124,21 @@ h1 {
 .section-title span {
   color: var(--muted);
   font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.product-list {
-  display: flex;
-  flex-direction: column;
 }
 
 .product {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 25px 0;
+  gap: 25px;
+  padding: 25px 12px;
   border-bottom: 1px solid var(--line);
-  cursor: pointer;
   transition: background .2s;
 }
 
-.product:hover {
-  background: #171815;
-}
+.product:hover { background: #171815; }
 
 .product-image {
-  width: 190px;
+  width: 185px;
   height: 145px;
   flex-shrink: 0;
   background: var(--panel2);
@@ -142,6 +147,7 @@ h1 {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .product-image img {
@@ -150,7 +156,7 @@ h1 {
   object-fit: cover;
 }
 
-.image-placeholder {
+.placeholder {
   color: #77746c;
   font-size: 10px;
   letter-spacing: 2px;
@@ -158,12 +164,13 @@ h1 {
 
 .product-info {
   flex: 1;
+  cursor: pointer;
 }
 
 .product-info h3 {
   font-size: 19px;
   font-weight: 500;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .product-info p {
@@ -174,8 +181,8 @@ h1 {
 
 .price {
   color: var(--bronze);
-  font-size: 16px;
-  margin-top: 13px;
+  margin-top: 12px;
+  font-size: 15px;
 }
 
 .status {
@@ -186,28 +193,36 @@ h1 {
   font-size: 9px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  margin-top: 5px;
+  margin-top: 9px;
 }
 
-.arrow {
+.add-button {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  background: transparent;
   color: var(--bronze);
-  font-size: 24px;
-  padding: 10px;
+  border: 1px solid var(--bronze);
+  font-size: 25px;
+  cursor: pointer;
 }
 
-#detail {
-  display: none;
+.add-button:hover {
+  background: var(--bronze);
+  color: var(--bg);
 }
+
+#detail { display: none; }
 
 .back {
   background: none;
   border: 0;
   color: var(--bronze);
   cursor: pointer;
-  letter-spacing: 1px;
   font-size: 12px;
-  padding: 0;
+  letter-spacing: 1px;
   margin-bottom: 35px;
+  padding: 0;
 }
 
 .detail-layout {
@@ -232,9 +247,7 @@ h1 {
   object-fit: contain;
 }
 
-.detail-info h1 {
-  font-size: 34px;
-}
+.detail-info h1 { font-size: 34px; }
 
 .detail-price {
   color: var(--bronze);
@@ -262,20 +275,177 @@ h1 {
   font-size: 12px;
 }
 
-.details-list span:first-child {
-  color: var(--muted);
-}
+.details-list span:first-child { color: var(--muted); }
 
-.order-button {
-  display: inline-block;
-  margin-top: 28px;
+.detail-add {
+  margin-top: 25px;
   padding: 15px 25px;
   background: var(--bronze);
   color: #171510;
-  text-decoration: none;
+  border: 0;
+  cursor: pointer;
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: bold;
+}
+
+.detail-add:hover { opacity: .85; }
+
+/* CART DRAWER */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 20;
+  display: none;
+}
+
+.overlay.active { display: block; }
+
+.cart-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: min(440px, 100%);
+  height: 100%;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  z-index: 21;
+  padding: 25px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform .25s ease;
+}
+
+.cart-drawer.active { transform: translateX(0); }
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+.cart-header h2 {
+  font-size: 19px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.close-cart {
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.cart-warning {
+  border: 1px solid var(--bronze);
+  padding: 17px;
+  margin: 20px 0;
+  color: var(--bronze);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: .5px;
+  font-weight: bold;
+}
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-item-image {
+  width: 80px;
+  height: 80px;
+  background: var(--panel2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cart-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-info { flex: 1; }
+
+.cart-item-info h3 {
+  font-size: 13px;
+  margin: 0 0 9px;
+}
+
+.cart-item-info p {
+  color: var(--bronze);
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.quantity button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.remove {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  text-decoration: underline;
+  margin-top: 9px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.cart-total strong { color: var(--bronze); }
+
+.tiktok-button {
+  display: block;
+  background: var(--bronze);
+  color: #171510;
+  text-decoration: none;
+  text-align: center;
+  padding: 16px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+.empty-cart {
+  color: var(--muted);
+  text-align: center;
+  padding: 45px 10px;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 footer {
@@ -290,44 +460,39 @@ footer {
 @media(max-width:650px) {
   header {
     padding: 0 5%;
-    height: 70px;
+    min-height: 70px;
   }
 
-  .logo {
-    font-size: 19px;
-  }
+  .logo { font-size: 19px; }
 
-  nav {
-    gap: 12px;
-  }
+  nav { gap: 11px; }
 
-  nav a {
+  nav a { font-size: 9px; }
+
+  .cart-open {
+    padding: 9px;
     font-size: 9px;
   }
 
-  main {
-    padding: 45px 5%;
-  }
+  main { padding: 45px 5%; }
 
   .product {
-    gap: 14px;
+    gap: 12px;
+    padding: 18px 5px;
   }
 
   .product-image {
-    width: 115px;
-    height: 115px;
+    width: 105px;
+    height: 110px;
   }
 
-  .product-info h3 {
-    font-size: 15px;
-  }
+  .product-info h3 { font-size: 14px; }
 
-  .product-info p {
-    font-size: 10px;
-  }
+  .product-info p { font-size: 10px; }
 
-  .arrow {
-    display: none;
+  .add-button {
+    width: 36px;
+    height: 36px;
   }
 
   .detail-layout {
@@ -335,9 +500,7 @@ footer {
     gap: 25px;
   }
 
-  .detail-image {
-    min-height: 260px;
-  }
+  .detail-image { min-height: 260px; }
 }
 </style>
 </head>
@@ -346,18 +509,24 @@ footer {
 
 <header>
   <div class="logo">SLOOPAT</div>
+
   <nav>
     <a href="#" onclick="showHome()">Home</a>
     <a href="#collection" onclick="showHome()">Collection</a>
     <a href="#about" onclick="showHome()">About</a>
-    <a href="#contact" onclick="showHome()">Contact</a>
   </nav>
+
+  <button class="cart-open" onclick="openCart()">
+    BAG (<span id="cart-count">0</span>)
+  </button>
 </header>
 
 <main id="home">
 
   <div class="eyebrow">Miniature environments / 1:12 scale</div>
+
   <h1>YOUR FIGURES.<br>THEIR WORLD.</h1>
+
   <p class="intro">
     Carefully designed miniature environments that bring
     your figures to life. Built for collectors, creators,
@@ -369,30 +538,25 @@ footer {
     <span id="product-count"></span>
   </div>
 
-  <div class="product-list" id="product-list"></div>
+  <div id="product-list"></div>
 
   <div class="section-title" id="about">
     <h2>ABOUT SLOOPAT</h2>
   </div>
+
   <p class="intro">
     SLOOPAT creates miniature worlds for collectible figures.
     Every environment is designed to give your figures
     somewhere worth standing.
   </p>
 
-  <div class="section-title" id="contact">
-    <h2>CONTACT</h2>
-  </div>
-  <p class="intro">
-    Interested in a product? Contact us through our social
-    media to ask questions and place an order.
-  </p>
-
 </main>
 
 <section id="detail">
   <main>
-    <button class="back" onclick="showHome()">← BACK TO COLLECTION</button>
+    <button class="back" onclick="showHome()">
+      ← BACK TO COLLECTION
+    </button>
 
     <div class="detail-layout">
       <div class="detail-image" id="detail-image"></div>
@@ -420,13 +584,46 @@ footer {
           </div>
         </div>
 
-        <a class="order-button" id="order-link" href="#contact">
-          ENQUIRE ABOUT THIS ITEM
-        </a>
+        <button class="detail-add" id="detail-add">
+          + ADD TO CART
+        </button>
       </div>
     </div>
   </main>
 </section>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-drawer" id="cart-drawer">
+
+  <div class="cart-header">
+    <h2>YOUR BAG</h2>
+    <button class="close-cart" onclick="closeCart()">×</button>
+  </div>
+
+  <div class="cart-warning">
+    THIS IS NOT A CONFIRMED ORDER.
+    PLEASE COME CONFIRM IN TIKTOK.
+  </div>
+
+  <div id="cart-items"></div>
+
+  <div class="cart-total">
+    <span>TOTAL</span>
+    <strong id="cart-total">To be confirmed</strong>
+  </div>
+
+  <a
+    class="tiktok-button"
+    id="tiktok-link"
+    href="https://www.tiktok.com/"
+    target="_blank"
+    rel="noopener"
+  >
+    CONFIRM THROUGH TIKTOK
+  </a>
+
+</aside>
 
 <footer>
   SLOOPAT © 2026 — YOUR FIGURES. THEIR WORLD.
@@ -436,40 +633,75 @@ footer {
 
 // ==========================================
 // PRODUCT INFORMATION
-// EDIT THIS SECTION TO ADD OR CHANGE PRODUCTS
+// EDIT THIS SECTION TO ADD OR CHANGE ITEMS
 // ==========================================
 
 const products = [
-
   {
+    id: "rooftop-01",
     name: "ROOFTOP 01",
     category: "MINIATURE ENVIRONMENT",
-    price: "Coming soon",
+    price: null,
+    currency: "MMK",
     release: "To be announced",
     status: "In development",
     availability: "Coming soon",
     scale: "1:12",
-    description: "A miniature rooftop environment designed for collectible figures. More product details will be announced soon.",
+    description:
+      "A miniature rooftop environment designed for collectible figures. More product details will be announced soon.",
     image: ""
-  },
+  }
 
-  // ADD NEW PRODUCTS BELOW THIS LINE
-  // Copy a product entry and change its information.
-
+  // COPY A PRODUCT ENTRY HERE TO ADD ANOTHER PRODUCT.
 ];
+
+// Your TikTok username goes here when you're ready.
+// Example: https://www.tiktok.com/@yourusername
+const TIKTOK_URL = "https://www.tiktok.com/";
 
 // ==========================================
 // WEBSITE FUNCTIONS
-// YOU DON'T NEED TO EDIT BELOW THIS LINE
+// DO NOT EDIT BELOW UNLESS YOU NEED TO
 // ==========================================
 
 const list = document.getElementById("product-list");
 
-function productImage(url, className) {
-  if (url) {
-    return `<img src="${url}" alt="Product image">`;
+let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem("sloopat-cart")) || [];
+} catch {
+  cart = [];
+}
+
+function saveCart() {
+  localStorage.setItem("sloopat-cart", JSON.stringify(cart));
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function formatPrice(product) {
+  if (product.price === null || product.price === undefined) {
+    return "Coming soon";
   }
-  return `<div class="image-placeholder">PRODUCT IMAGE</div>`;
+
+  return Number(product.price).toLocaleString() + " " + product.currency;
+}
+
+function imageHTML(url) {
+  if (url) {
+    return `<img src="${escapeHTML(url)}" alt="Product image">`;
+  }
+
+  return `<div class="placeholder">PRODUCT IMAGE</div>`;
 }
 
 function renderProducts() {
@@ -484,18 +716,31 @@ function renderProducts() {
 
     item.innerHTML = `
       <div class="product-image">
-        ${productImage(product.image)}
+        ${imageHTML(product.image)}
       </div>
+
       <div class="product-info">
-        <h3>${product.name}</h3>
-        <p>${product.category}</p>
-        <div class="price">${product.price}</div>
-        <div class="status">${product.status}</div>
+        <h3>${escapeHTML(product.name)}</h3>
+        <p>${escapeHTML(product.category)}</p>
+        <div class="price">${escapeHTML(formatPrice(product))}</div>
+        <div class="status">${escapeHTML(product.status)}</div>
       </div>
-      <div class="arrow">→</div>
+
+      <button class="add-button" aria-label="Add to cart">+</button>
     `;
 
-    item.addEventListener("click", () => showProduct(index));
+    item.querySelector(".product-image").addEventListener(
+      "click", () => showProduct(index)
+    );
+
+    item.querySelector(".product-info").addEventListener(
+      "click", () => showProduct(index)
+    );
+
+    item.querySelector(".add-button").addEventListener(
+      "click", () => addToCart(product.id)
+    );
+
     list.appendChild(item);
   });
 }
@@ -508,7 +753,7 @@ function showProduct(index) {
 
   document.getElementById("detail-category").textContent = p.category;
   document.getElementById("detail-name").textContent = p.name;
-  document.getElementById("detail-price").textContent = p.price;
+  document.getElementById("detail-price").textContent = formatPrice(p);
   document.getElementById("detail-status").textContent = p.status;
   document.getElementById("detail-description").textContent = p.description;
   document.getElementById("detail-release").textContent = p.release;
@@ -516,7 +761,10 @@ function showProduct(index) {
   document.getElementById("detail-availability").textContent = p.availability;
 
   document.getElementById("detail-image").innerHTML =
-    productImage(p.image);
+    imageHTML(p.image);
+
+  document.getElementById("detail-add").onclick =
+    () => addToCart(p.id);
 
   window.scrollTo(0, 0);
 }
@@ -527,7 +775,135 @@ function showHome() {
   window.scrollTo(0, 0);
 }
 
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ id: id, quantity: 1 });
+  }
+
+  saveCart();
+  renderCart();
+  openCart();
+}
+
+function changeQuantity(id, amount) {
+  const item = cart.find(item => item.id === id);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(item => item.id !== id);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById("cart-items");
+  container.innerHTML = "";
+
+  cart = cart.filter(item =>
+    products.some(product => product.id === item.id)
+  );
+
+  saveCart();
+
+  const count = cart.reduce(
+    (total, item) => total + item.quantity, 0
+  );
+
+  document.getElementById("cart-count").textContent = count;
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="empty-cart">
+        YOUR BAG IS EMPTY.<br>
+        Explore the collection to find something.
+      </div>
+    `;
+
+    document.getElementById("cart-total").textContent = "0";
+    return;
+  }
+
+  let total = 0;
+  let pricesKnown = true;
+
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+
+    if (product.price === null || product.price === undefined) {
+      pricesKnown = false;
+    } else {
+      total += Number(product.price) * item.quantity;
+    }
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    row.innerHTML = `
+      <div class="cart-item-image">
+        ${imageHTML(product.image)}
+      </div>
+
+      <div class="cart-item-info">
+        <h3>${escapeHTML(product.name)}</h3>
+        <p>${escapeHTML(formatPrice(product))}</p>
+
+        <div class="quantity">
+          <button class="minus">−</button>
+          <span>${item.quantity}</span>
+          <button class="plus">+</button>
+        </div>
+
+        <button class="remove">REMOVE</button>
+      </div>
+    `;
+
+    row.querySelector(".minus").onclick =
+      () => changeQuantity(item.id, -1);
+
+    row.querySelector(".plus").onclick =
+      () => changeQuantity(item.id, 1);
+
+    row.querySelector(".remove").onclick =
+      () => removeFromCart(item.id);
+
+    container.appendChild(row);
+  });
+
+  document.getElementById("cart-total").textContent =
+    pricesKnown
+      ? total.toLocaleString() + " MMK"
+      : "To be confirmed";
+}
+
+function openCart() {
+  document.getElementById("cart-drawer").classList.add("active");
+  document.getElementById("overlay").classList.add("active");
+}
+
+function closeCart() {
+  document.getElementById("cart-drawer").classList.remove("active");
+  document.getElementById("overlay").classList.remove("active");
+}
+
+document.getElementById("tiktok-link").href = TIKTOK_URL;
+
 renderProducts();
+renderCart();
 
 </script>
 
